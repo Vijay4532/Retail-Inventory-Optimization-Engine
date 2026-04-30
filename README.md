@@ -1,31 +1,128 @@
-# 🛒 Retail Inventory Optimization Engine 
+# 🛒 Retail Inventory & Supply Chain Optimization Engine
 
-## 📊 Project Overview
-This project is an end-to-end Data Analytics & Supply Chain solution developed for the **Slooze** dataset. The goal was to transform raw, unstructured sales and purchase data into actionable business intelligence using Python.
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas)
+![SQL](https://img.shields.io/badge/SQL-Joins%20%7C%20Aggregations-orange)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-## 🛠️ Tech Stack Used
-* **Language:** Python 3
-* **Libraries:** Pandas (Data Manipulation), NumPy (Mathematical Modeling), Matplotlib (Data Visualization)
-* **Environment:** Jupyter Notebook / Google Colab
-
-## 🚀 Key Business Logic & Implementations
-
-### 1. ABC Inventory Classification (Pareto Principle)
-* **Action:** Classified thousands of SKUs into A, B, and C categories based on their revenue contribution.
-* **Impact:** Identified the top 20% of items that generate 80% of the revenue, allowing the purchasing team to prioritize high-value stock.
-
-### 2. Economic Order Quantity (EOQ) & Reorder Points
-* **Action:** Developed a mathematical model to calculate the optimal order quantity (EOQ) and dynamic Reorder Points based on historical daily demand and vendor lead times.
-* **Impact:** Prevents stockouts for high-demand items while minimizing warehouse holding costs.
-
-### 3. Evaluating Purchasing Mistakes (Dead Stock Analysis)
-* **Action:** Engineered a cross-table analysis between `EndInventory` and historical `SalesQuantity` to catch capital inefficiencies.
-* **Insight Detected:** Identified severe capital blockage. For example, **Brand 271 and 156 have ZERO yearly sales but have 279 and 191 bottles respectively sitting in the warehouse.** * **Recommendation:** Halt future orders for these specific brands and liquidate current stock via clearance discounts.
+> **End-to-end supply chain analytics project** — transforming 4 raw, unstructured retail datasets into actionable business intelligence using Python, Pandas, and SQL logic.
 
 ---
 
-## 💻 How to Run This Code Locally
-1. Clone this repository to your local machine.
-2. Ensure you have Python installed along with `pandas`, `numpy`, and `matplotlib`.
-3. **Data Dependency:** Place the original Slooze raw data CSV files (`SalesFINAL.csv`, `PurchasesFINAL.csv`, `EndInvFINAL.csv`, etc.) in the same root directory as the notebook.
-4. Run the `.ipynb` notebook sequentially.
+## 📌 Problem Statement
+
+A retail business had no visibility into:
+- Which products were driving revenue vs. wasting capital
+- When to reorder stock before running out
+- Which products had been sitting unsold for the entire year
+
+This project solves all three problems using real data analysis techniques.
+
+---
+
+## 🔍 Key Business Insights Found
+
+| Finding | Detail |
+|---|---|
+| 🏆 Top revenue SKUs (A-class) | Top 20% of SKUs drive 80% of revenue |
+| 💀 Dead Stock detected | Brand 271: **279 units**, Brand 156: **191 units** — zero sales all year |
+| 📦 Reorder Point modeled | Prevents stockouts for high-demand A-class items |
+| 💰 Capital blockage uncovered | Dead stock = locked working capital — liquidation recommended |
+
+---
+
+## 🛠️ Tech Stack
+
+| Tool | Usage |
+|---|---|
+| Python 3 | Core language |
+| Pandas | Data ingestion, cleaning, transformation |
+| NumPy | EOQ & Reorder Point calculations |
+| Matplotlib | Visualizations (ABC chart, Dead Stock bar) |
+| SQL (logic) | LEFT JOIN for preserving zero-sales SKUs |
+| Jupyter Notebook | Development environment |
+
+---
+
+## 🚀 What This Project Does — Step by Step
+
+### 1️⃣ Data Cleaning & Preparation
+- Ingested 4 raw CSV datasets: `Sales`, `Purchases`, `Beginning Inventory`, `Ending Inventory`
+- Resolved null records, type mismatches, and duplicate entries using Pandas
+- Produced clean, analysis-ready DataFrames
+
+### 2️⃣ SQL LEFT JOIN Logic (in Python)
+- Used LEFT JOIN logic to map opening → closing stock
+- **Why LEFT JOIN?** INNER JOIN would silently drop sold-out SKUs — making them invisible in reports
+- LEFT JOIN preserved them with NULL sales → confirmed as dead stock
+
+### 3️⃣ ABC Classification (Pareto Principle)
+- Sorted all SKUs by revenue (descending)
+- Calculated cumulative revenue percentage
+- Labeled: **A** = top 80% revenue | **B** = 80–95% | **C** = bottom 5%
+- Output: Clear procurement priority framework
+
+### 4️⃣ EOQ + Dynamic Reorder Point Model
+```
+EOQ  = √(2 × Annual Demand × Ordering Cost / Holding Cost)
+ROP  = (Average Daily Demand × Lead Time) + Safety Stock
+```
+- Applied to A-category (high-value) items only
+- Prevents stockouts while minimizing holding costs
+
+### 5️⃣ Dead Stock Analysis
+- Cross-table analysis: `EndInventory` vs `SalesQuantity`
+- Detected items with stock > 0 but sales = 0 for the full year
+- Recommended: halt orders + liquidate via clearance discounts
+
+---
+
+## 📊 Visual Outputs
+
+| Chart | Description |
+|---|---|
+| `Insight_1_ABC_Revenue.png` | ABC category distribution by revenue |
+| `Insight_2_DeadStock.png` | Dead stock brands by units held |
+
+---
+
+## 📁 Project Structure
+
+```
+Retail-Inventory-Optimization-Engine/
+│
+├── Retail_Inventory_Optimization.ipynb   ← Main analysis notebook
+├── ABC_Analysis_Result.csv               ← SKU classification output
+├── EOQ_ROP_Strategy.csv                  ← Reorder model output
+├── Purchasing_Mistakes_DeadStock.csv     ← Dead stock findings
+├── Insight_1_ABC_Revenue.png             ← ABC chart
+├── Insight_2_DeadStock.png               ← Dead stock chart
+└── README.md
+```
+
+---
+
+## ▶️ How to Run
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/Vijay4532/Retail-Inventory-Optimization-Engine.git
+
+# 2. Install dependencies
+pip install pandas numpy matplotlib jupyter
+
+# 3. Add raw data files to root directory
+# (SalesFINAL.csv, PurchasesFINAL.csv, BegInvFINAL.csv, EndInvFINAL.csv)
+
+# 4. Open notebook
+jupyter notebook Retail_Inventory_Optimization.ipynb
+```
+
+---
+
+## 👤 Author
+
+**Vijay Ahirwar**  
+B.S. Data Science & Applications — IIT Madras  
+[LinkedIn](https://linkedin.com/in/vijay-ahirwar-ds45) | [GitHub](https://github.com/Vijay4532)
